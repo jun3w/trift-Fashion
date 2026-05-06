@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Trift Fashion ID</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: url('https://i.pinimg.com/originals/6f/4e/aa/6f4eaa6c5d8a9d6c6b0e7a9c1c0b4c2d.jpg');
+    background-size: cover;
+}
+
+/* HEADER */
+header {
+    background: #ff69b4;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.tagline {
+    font-size: 14px;
+}
+
+/* SEARCH */
+#search {
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+    gap: 10px;
+    padding: 10px;
+}
+
+.card {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.harga {
+    color: #ff1493;
+    font-weight: bold;
+}
+
+button {
+    background: #ff1493;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+/* CART */
+.cart {
+    background: white;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+/* NOTIF */
+#notif {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: pink;
+    padding: 10px;
+    border-radius: 10px;
+    display: none;
+}
+
+/* CHAT */
+.chat {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: #25D366;
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* STATUS */
+.status {
+    background: #fff;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* RATING */
+.rating span {
+    font-size: 20px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>💖 Thriph Fashion ID 💖</h2>
+<p class="tagline">Murah, lucu, dan bikin kamu makin kece ✨</p>
+</header>
+
+<input type="text" id="search" placeholder="Cari produk..." onkeyup="cariProduk()">
+
+<div id="produk" class="grid"></div>
+
+<!-- CART -->
+<div class="cart">
+<h3>🛒 Keranjang</h3>
+<ul id="keranjang"></ul>
+<h4 id="total"></h4>
+<button onclick="checkout()">Pesan Sekarang</button>
+</div>
+
+<!-- STATUS -->
+<div class="status">
+<h3>📦 Status Pesanan</h3>
+<p id="statusText">Belum ada pesanan</p>
+</div>
+
+<!-- RATING -->
+<div class="status">
+<h3>⭐ Rating Toko</h3>
+<div class="rating">
+<span onclick="rate(1)">⭐</span>
+<span onclick="rate(2)">⭐</span>
+<span onclick="rate(3)">⭐</span>
+<span onclick="rate(4)">⭐</span>
+<span onclick="rate(5)">⭐</span>
+</div>
+<p id="ratingText"></p>
+</div>
+
+<!-- NOTIF -->
+<div id="notif">Ditambahkan ke keranjang!</div>
+
+<!-- CHAT -->
+<div class="chat" onclick="chatAdmin()">💬</div>
+
+<script>
+const produkList = [
+{
+nama:"Hoodie Pink Gemoy",
+harga:70000,
+gambar:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+},
+{
+nama:"Kaos Vintage Cute",
+harga:50000,
+gambar:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c"
+},
+{
+nama:"Jaket Denim Keren",
+harga:120000,
+gambar:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b"
+}
+];
+
+let keranjang = [];
+
+function tampilkanProduk(data){
+let el = document.getElementById("produk");
+el.innerHTML = "";
+
+data.forEach((p,i)=>{
+el.innerHTML += `
+<div class="card">
+<img src="${p.gambar}">
+<h4>${p.nama}</h4>
+<p class="harga">Rp${p.harga} (Murah!)</p>
+<button onclick="tambah(${i})">+ Keranjang</button>
+</div>`;
+});
+}
+
+function tambah(i){
+keranjang.push(produkList[i]);
+renderCart();
+notif();
+}
+
+function renderCart(){
+let list = document.getElementById("keranjang");
+let total = 0;
+list.innerHTML = "";
+
+keranjang.forEach(item=>{
+total += item.harga;
+list.innerHTML += `<li>${item.nama} - Rp${item.harga}</li>`;
+});
+
+document.getElementById("total").innerText = "Total: Rp"+total;
+}
+
+function cariProduk(){
+let key = document.getElementById("search").value.toLowerCase();
+let hasil = produkList.filter(p=>p.nama.toLowerCase().includes(key));
+tampilkanProduk(hasil);
+}
+
+function checkout(){
+if(keranjang.length==0){
+alert("Keranjang kosong!");
+return;
+}
+
+document.getElementById("statusText").innerText = "📦 Dikemas...";
+setTimeout(()=>{
+document.getElementById("statusText").innerText = "🚚 Dikirim...";
+},2000);
+
+setTimeout(()=>{
+document.getElementById("statusText").innerText = "✅ Selesai!";
+},4000);
+
+let pesan = "Halo saya mau pesan:%0A";
+keranjang.forEach(item=>{
+pesan += `- ${item.nama} Rp${item.harga}%0A`;
+});
+
+window.open(`https://wa.me/6281243466284?text=${pesan}`);
+}
+
+function chatAdmin(){
+window.open("https://wa.me/6281243466284?text=Halo admin");
+}
+
+function notif(){
+let n = document.getElementById("notif");
+n.style.display = "block";
+setTimeout(()=>{ n.style.display="none"; },1500);
+}
+
+function rate(bintang){
+document.getElementById("ratingText").innerText = "Kamu kasih "+bintang+"⭐";
+}
+
+tampilkanProduk(produkList);
+</script>
+
+</body>
+</html>

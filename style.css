@@ -1,0 +1,79 @@
+body {
+    font-family: Arial;
+    text-align: center;
+
+    /* WALLPAPER LUCU */
+    background: url('https://i.pinimg.com/originals/6f/4e/aa/6f4eaa6c5d8a9d6c6b0e7a9c1c0b4c2d.jpg');
+    background-size: cover;
+}
+
+header {
+    background: rgba(255, 182, 193, 0.9);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+h1 {
+    color: #ff1493;
+}
+
+.tagline {
+    color: #444;
+}
+
+#search {
+    margin: 15px;
+    padding: 10px;
+    width: 200px;
+    border-radius: 10px;
+    border: none;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    padding: 15px;
+    margin: 10px;
+    width: 200px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.harga {
+    color: #ff1493;
+    font-weight: bold;
+}
+
+button {
+    background: #ff69b4;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff1493;
+}
+
+.checkout {
+    margin-top: 10px;
+}
+
+footer {
+    margin-top: 20px;
+    background: rgba(255,182,193,0.9);
+    padding: 10px;
+    border-radius: 10px;
+}
